@@ -78,12 +78,12 @@ public class MultivariableLinearRegressionWithoutFeatureScaling
         double tempB = 0;
         for (int i = 0; i < loopCountForTrain; i++){
             for (int j = 0; j < n; j++){
-                tempCoefficientArray[j] = (-1) * alpha * dJ_daj(realInputs, realOutputs, j);
+                tempCoefficientArray[j] = coefficientsArray[j] - alpha * dJ_daj(realInputs, realOutputs, j);
             }
 
-            tempB = (-1) * alpha * dJ_db(realInputs, realOutputs);
+            tempB = constantCoefficient - alpha * dJ_db(realInputs, realOutputs);
 
-            coefficientsArray = tempCoefficientArray;
+            System.arraycopy(tempCoefficientArray, 0, coefficientsArray, 0, n);
             constantCoefficient = tempB;
 
             System.out.println((i+1) + ". loop : aArray = " + toStringAArray() + ", b = " + constantCoefficient +
